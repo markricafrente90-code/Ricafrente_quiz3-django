@@ -1,10 +1,16 @@
-
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import Student
 
-def home(request):
-    students = Student.objects.all()
+def student_profiles(request, student_id=None):
+    students = Student.objects.order_by("last_name", "first_name")
+    selected_student = None
 
-    return render(request, 'main/home.html', {
-        'students': students
+    if student_id is not None:
+        selected_student = get_object_or_404(Student, pk=student_id)
+    elif students.exists():
+        selected_student = students.first()
+
+    return render(request, "main/student_profiles.html", {
+        "students": students,
+        "selected_student": selected_student,
     })

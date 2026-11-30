@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Student Enrollment Profiles</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f5f7fa; }
+        .layout { display: grid; grid-template-columns: 300px 1fr; gap: 24px; max-width: 1100px; margin: auto; }
+        .panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 18px; }
+        .student-list { list-style: none; padding: 0; margin: 0; }
+        .student-item a { display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: #222; margin-bottom: 6px; }
+        .student-item a:hover { background: #eef3ff; }
+        .student-item a.active { background: #1d4ed8; color: #fff; font-weight: bold; }
+        .section { margin-bottom: 20px; }
+        .section h3 { margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+        .field-row { margin: 6px 0; }
+        .label { font-weight: bold; color: #444; }
+    </style>
+</head>
+<body>
+    <h1>Class Enrollment — Student Profiles</h1>
+    <div class="layout">
+        <div class="panel">
+            <h2>Students ({{ students|length }})</h2>
+            {% if students %}
+                <ul class="student-list">
+                    {% for student in students %}
+                        <li class="student-item">
+                            <a href="{% url 'student_profile_detail' student.pk %}"
+                               class="{% if selected_student and student.pk == selected_student.pk %}active{% endif %}">
+                                {{ student.last_name }}, {{ student.first_name }}
+                                <small>({{ student.course }} - {{ student.year_section }})</small>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No students enrolled yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            {% if selected_student %}
+                <h2>{{ selected_student.first_name }} {{ selected_student.last_name }}</h2>
+                <p><strong>Student ID:</strong> {{ selected_student.student_id }} | <strong>Status:</strong> {{ selected_student.status }}</p>
+
+                <div class="section">
+                    <h3>Enrollment & Personal Info</h3>
+                    <div class="field-row"><span class="label">Course & Section:</span> {{ selected_student.course }} - {{ selected_student.year_section }}</div>
+                    <div class="field-row"><span class="label">Date of Birth:</span> {{ selected_student.date_of_birth }}</div>
+                    <div class="field-row"><span class="label">Gender:</span> {{ selected_student.gender }}</div>
+                    <div class="field-row"><span class="label">Email:</span> {{ selected_student.email }}</div>
+                    <div class="field-row"><span class="label">Phone Number:</span> {{ selected_student.phone_number }}</div>
+                    <div class="field-row"><span class="label">Address:</span> {{ selected_student.address }}</div>
+                </div>
+
+                <div class="section">
+                    <h3>Background Info</h3>
+                    <div class="field-row"><span class="label">Previous School:</span> {{ selected_student.previous_school }}</div>
+                    <div class="field-row"><span class="label">Guardian Name:</span> {{ selected_student.guardian_name }}</div>
+                    <div class="field-row"><span class="label">Guardian Contact:</span> {{ selected_student.guardian_contact }}</div>
+                </div>
+            {% else %}
+                <p>Select a student to view their details.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
